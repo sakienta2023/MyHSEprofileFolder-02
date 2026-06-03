@@ -53,7 +53,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   --navy:      #0d1b2a;
   --navy-mid:  #1b2d42;
   --navy-lt:   #26405e;
-  --amber:     #c8873a;
+  --amber:     #27c1b6;
   --amber-lt:  #e8a855;
   --cream:     #f7f3ee;
   --cream-dk:  #ede8e1;
@@ -191,24 +191,23 @@ a   { color: inherit; text-decoration: none; }
 /* Mobile burger */
 .nav-burger {
   display: none;
-  flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
   cursor: pointer;
-  padding: 6px;
-  background: none;
-  border: none;
-}
-.nav-burger span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: var(--white);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-size: 1.2rem;
   transition: var(--transition);
-  border-radius: 2px;
 }
-.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-burger.open span:nth-child(2) { opacity: 0; }
-.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-burger:hover {
+  background: rgba(200,135,58,0.2);
+  border-color: rgba(200,135,58,0.4);
+  color: var(--amber);
+}
 
 /* Mobile menu */
 .nav-mobile {
@@ -218,23 +217,80 @@ a   { color: inherit; text-decoration: none; }
   background: var(--navy);
   z-index: 8999;
   flex-direction: column;
-  padding: 2rem;
-  gap: 0.5rem;
+  padding: 0;
+  gap: 0;
   overflow-y: auto;
 }
 .nav-mobile.open { display: flex; }
+
+/* Mobile menu header with title + close button */
+.nav-mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-mobile-title {
+  font-family: var(--ff-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.nav-mobile-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.nav-mobile-close:hover {
+  background: rgba(200,135,58,0.2);
+  border-color: rgba(200,135,58,0.4);
+  color: var(--amber);
+}
+
 .nav-mobile a {
-  display: block;
-  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
   font-size: 1rem;
   font-weight: 500;
   color: rgba(255,255,255,0.85);
-  border-radius: var(--radius);
   border-bottom: 1px solid rgba(255,255,255,0.06);
   cursor: pointer;
   transition: var(--transition);
 }
-.nav-mobile a:hover { color: var(--amber); padding-left: 1.4rem; }
+.nav-mobile a i {
+  width: 20px;
+  color: var(--amber);
+  font-size: 0.9rem;
+}
+.nav-mobile a:hover {
+  color: var(--amber);
+  background: rgba(200,135,58,0.08);
+  padding-left: 2rem;
+}
+.nav-mobile a:last-child { border-bottom: none; }
+
+/* Contact CTA in mobile menu */
+.nav-mobile-cta {
+  margin: 1rem 1.5rem !important;
+  border: 1px solid rgba(200,135,58,0.4) !important;
+  border-radius: var(--radius) !important;
+  background: rgba(200,135,58,0.12) !important;
+  color: var(--amber) !important;
+  justify-content: center !important;
+}
 
 /* ============================================================
    BUTTONS
@@ -1461,48 +1517,123 @@ a   { color: inherit; text-decoration: none; }
 /* ============================================================
    RESPONSIVE
    ============================================================ */
+/* ============================================================
+   RESPONSIVE — TABLET  ≤1024px
+   ============================================================ */
 @media (max-width: 1024px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .hero-visual { display: none; }
-  .highlights-inner { grid-template-columns: repeat(2,1fr); gap: 0; }
+  /* Hero: stack image above text */
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  /* Show the hero image — centred, smaller */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    order: -1;
+  }
+  .hero-img-wrap {
+    width: 280px;
+  }
+  .hero-img-wrap::before { display: none; }
+  .hero-badge {
+    bottom: -14px;
+    right: -8px;
+  }
+  .hero-desc  { margin-left: auto; margin-right: auto; }
+  .hero-stats { justify-content: center; }
+  .hero-actions { justify-content: center; }
+
+  .highlights-inner { grid-template-columns: repeat(2,1fr); }
   .hl-item:nth-child(2) { border-right: none; }
+
   .home-about-grid { grid-template-columns: 1fr; }
   .home-about-img-wrap { display: none; }
+
   .skills-cards { grid-template-columns: 1fr 1fr; }
+
   .about-hero-grid { grid-template-columns: 1fr; }
   .about-hero-img { display: none; }
+
   .expertise-grid { grid-template-columns: 1fr 1fr; }
-  .services-grid { grid-template-columns: 1fr 1fr; }
-  .stats-grid { grid-template-columns: repeat(2,1fr); }
-  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .services-grid  { grid-template-columns: 1fr 1fr; }
+  .stats-grid     { grid-template-columns: repeat(2,1fr); }
+  .footer-inner   { grid-template-columns: 1fr 1fr; }
 }
 
+/* ============================================================
+   RESPONSIVE — MOBILE  ≤768px
+   ============================================================ */
 @media (max-width: 768px) {
-  .nav-links { display: none; }
-  .nav-burger { display: flex; }
 
-  .hero { min-height: auto; padding: 4rem 0; }
-  .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  /* ── NAV: fixed bar stays, desktop links hidden, burger shown ── */
+  .nav-links  { display: none; }
+  .nav-burger { display: flex; }   /* show hamburger button */
 
+  /* ── Nav becomes static so mobile menu flows below it ── */
+  #site-nav { position: static; }
+  #page-home,
+  #page-about,
+  #page-services,
+  #page-achievements,
+  #page-projects,
+  #page-contact { padding-top: 0; }
+
+  /* ── Mobile dropdown: hidden by default, shown when .open ── */
+  .nav-mobile {
+    display: none;
+    position: static;
+    inset: auto;
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(200,135,58,0.25);
+    padding: 0.5rem 1rem 1rem;
+    gap: 0.15rem;
+    z-index: auto;
+    overflow: visible;
+    /* animate open */
+    animation: none;
+  }
+  .nav-mobile.open {
+    display: flex;
+    flex-direction: column;
+  }
+  .nav-mobile a {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+  }
+
+  /* ── Hero ── */
+  .hero { padding: 2.5rem 0 3rem; min-height: auto; }
+  .hero-img-wrap { width: 200px; }
+  .hero-stats { flex-wrap: wrap; gap: 1.25rem; }
+
+  /* ── Highlights strip ── */
   .highlights-inner { grid-template-columns: 1fr; }
-  .hl-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); padding: 1rem 1.5rem; }
+  .hl-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 1rem 1.5rem;
+  }
   .hl-item:last-child { border-bottom: none; }
 
-  .skills-cards { grid-template-columns: 1fr; }
-  .reasons-grid { grid-template-columns: 1fr; }
-
+  /* ── Grids → single column ── */
+  .skills-cards   { grid-template-columns: 1fr; }
+  .reasons-grid   { grid-template-columns: 1fr; }
   .expertise-grid { grid-template-columns: 1fr; }
-  .services-grid { grid-template-columns: 1fr; }
-  .certs-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .services-grid  { grid-template-columns: 1fr; }
+  .certs-grid     { grid-template-columns: 1fr; }
+  .stats-grid     { grid-template-columns: repeat(2,1fr); }
 
-  .proj-card { grid-template-columns: 1fr; }
+  /* ── Projects ── */
+  .proj-card    { grid-template-columns: 1fr; }
   .proj-sidebar { flex-direction: row; flex-wrap: wrap; padding: 1.5rem; gap: 1.5rem; }
 
+  /* ── Contact ── */
   .contact-layout { grid-template-columns: 1fr; }
-  .form-row { grid-template-columns: 1fr; }
+  .form-row       { grid-template-columns: 1fr; }
 
-  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  /* ── Footer ── */
+  .footer-inner  { grid-template-columns: 1fr; gap: 2rem; }
   .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
 }
 
@@ -1532,18 +1663,24 @@ a   { color: inherit; text-decoration: none; }
       <li><a onclick="showPage('projects')" data-page="projects">Projects</a></li>
       <li><a onclick="showPage('contact')" data-page="contact" class="nav-cta"><i class="fas fa-paper-plane"></i> Contact</a></li>
     </ul>
-    <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
+    <button class="nav-burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+      <i class="fas fa-bars" id="burgerIcon"></i>
     </button>
   </div>
-  <!-- Mobile menu -->
+  <!-- Mobile menu — toggled by burger button -->
   <div class="nav-mobile" id="navMobile">
-    <a onclick="showPage('home');closeMobile()">Home</a>
-    <a onclick="showPage('about');closeMobile()">About</a>
-    <a onclick="showPage('services');closeMobile()">Services</a>
-    <a onclick="showPage('achievements');closeMobile()">Achievements</a>
-    <a onclick="showPage('projects');closeMobile()">Projects</a>
-    <a onclick="showPage('contact');closeMobile()">Contact</a>
+    <div class="nav-mobile-header">
+      <span class="nav-mobile-title">Menu</span>
+      <button class="nav-mobile-close" id="navClose" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <a onclick="showPage('home');closeMobile()"><i class="fas fa-home"></i> Home</a>
+    <a onclick="showPage('about');closeMobile()"><i class="fas fa-user"></i> About</a>
+    <a onclick="showPage('services');closeMobile()"><i class="fas fa-briefcase"></i> Services</a>
+    <a onclick="showPage('achievements');closeMobile()"><i class="fas fa-trophy"></i> Achievements</a>
+    <a onclick="showPage('projects');closeMobile()"><i class="fas fa-folder-open"></i> Projects</a>
+    <a onclick="showPage('contact');closeMobile()" class="nav-mobile-cta"><i class="fas fa-paper-plane"></i> Contact</a>
   </div>
 </nav>
 
@@ -1562,7 +1699,7 @@ a   { color: inherit; text-decoration: none; }
           Available Immediately · Open to Relocation
         </div>
         <h1 class="hero-headline">
-          Keeping People <span class="amber">Safe</span> is Not a Job —<br>It's a Calling.
+          Keeping People <span class="amber">Safe</span> is Not a Job,<br>It's a Calling.
         </h1>
         <p class="hero-desc">
           NEBOSH-certified HSE professional with 8+ years across construction, oil &amp; gas, and educational environments in Qatar and East Africa.
@@ -1588,7 +1725,7 @@ a   { color: inherit; text-decoration: none; }
       </div>
       <div class="hero-visual">
         <div class="hero-img-wrap">
-          <img src="/Assets/Images/OfficerSafety_030126_Ernest.jpg" alt="Kazibwe Paul Ernest — HSE Professional" loading="eager">
+          <img src="../Assets/Images/OfficerSafety_030126_Ernest.jpg" alt="Kazibwe Paul Ernest — HSE Professional" loading="eager">
           <div class="hero-badge">
             <span class="big">NEBOSH</span>
             IGC Certified
@@ -2534,7 +2671,7 @@ a   { color: inherit; text-decoration: none; }
               <label for="cf-message">Message *</label>
               <textarea id="cf-message" placeholder="Please describe your requirements or opportunity in detail…"></textarea>
             </div>
-            <button type="button" class="btn btn-primary" onclick="submitForm()" style="width:100%;justify-content:center;font-size:1rem;padding:1rem">
+            <button type="button" id="submitBtn" class="btn btn-primary" onclick="submitForm()" style="width:100%;justify-content:center;font-size:1rem;padding:1rem">
               <i class="fas fa-paper-plane"></i> Send Message
             </button>
           </div>
@@ -2617,25 +2754,42 @@ function showPage(pageId) {
     target.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  // Update nav active state
+  // Update desktop nav active state
   document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
     a.classList.toggle('page-active', a.dataset.page === pageId);
+  });
+  // Update mobile nav active state
+  document.querySelectorAll('.nav-mobile a').forEach(a => {
+    const pageName = a.getAttribute('onclick')?.match(/showPage\('(\w+)'\)/)?.[1];
+    a.style.color = pageName === pageId ? 'var(--amber)' : '';
   });
   // Trigger reveal animations for the new page
   setTimeout(triggerReveals, 100);
 }
 
-/* ── Mobile nav ── */
-const burger = document.getElementById('navBurger');
+/* ── Mobile nav burger toggle ── */
+const burger    = document.getElementById('navBurger');
 const mobileNav = document.getElementById('navMobile');
-burger.addEventListener('click', () => {
-  burger.classList.toggle('open');
-  mobileNav.classList.toggle('open');
-});
-function closeMobile() {
-  burger.classList.remove('open');
-  mobileNav.classList.remove('open');
+const navClose  = document.getElementById('navClose');
+const burgerIcon = document.getElementById('burgerIcon');
+
+function openMobile() {
+  mobileNav.classList.add('open');
+  burgerIcon.className = 'fas fa-times';
+  burger.setAttribute('aria-expanded', 'true');
 }
+function closeMobile() {
+  mobileNav.classList.remove('open');
+  burgerIcon.className = 'fas fa-bars';
+  burger.setAttribute('aria-expanded', 'false');
+}
+
+burger.addEventListener('click', () => {
+  mobileNav.classList.contains('open') ? closeMobile() : openMobile();
+});
+
+// Close button inside the menu
+if (navClose) navClose.addEventListener('click', closeMobile);
 
 /* ── Scroll reveal ── */
 function triggerReveals() {
@@ -2653,12 +2807,15 @@ function triggerReveals() {
 triggerReveals();
 
 /* ── Contact form submission ── */
-function submitForm() {
+async function submitForm() {
   const name    = document.getElementById('cf-name').value.trim();
   const email   = document.getElementById('cf-email').value.trim();
+  const phone   = document.getElementById('cf-phone').value.trim();
   const subject = document.getElementById('cf-subject').value;
+  const org     = document.getElementById('cf-org').value.trim();
   const message = document.getElementById('cf-message').value.trim();
 
+  // Validation
   if (!name || !email || !subject || !message) {
     alert('Please fill in all required fields (marked with *).');
     return;
@@ -2668,15 +2825,54 @@ function submitForm() {
     return;
   }
 
-  // Simulate submission (replace with actual backend/FormSubmit endpoint)
-  const modal = document.getElementById('successModal');
-  modal.classList.add('show');
+  // Loading state
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
 
-  // Reset form
-  ['cf-name','cf-email','cf-phone','cf-org','cf-message'].forEach(id => {
-    document.getElementById(id).value = '';
-  });
-  document.getElementById('cf-subject').value = '';
+  // ── Formspree POST ──
+  // IMPORTANT: Replace YOUR_FORM_ID below with the ID from your Formspree dashboard.
+  // Steps: 1. Go to https://formspree.io  2. Sign up / log in
+  //        3. Create a new form pointed at sakienta@gmail.com
+  //        4. Copy the 8-character form ID (e.g. xpwzjkla) and paste it here.
+  const FORMSPREE_ID = 'mdajydjw'; // ← replace this
+
+  try {
+    const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name,
+        email,
+        phone:        phone   || '—',
+        organisation: org     || '—',
+        subject,
+        message,
+        _subject: `[Portfolio Enquiry] ${subject} — ${name}`,
+      })
+    });
+
+    if (response.ok) {
+      // Show success modal
+      document.getElementById('successModal').classList.add('show');
+      // Reset form fields
+      ['cf-name','cf-email','cf-phone','cf-org','cf-message'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('cf-subject').value = '';
+    } else {
+      const data = await response.json();
+      const errMsg = data.errors ? data.errors.map(e => e.message).join(', ') : 'Unknown error.';
+      alert(`Submission failed: ${errMsg}\n\nPlease email sakienta@gmail.com directly.`);
+    }
+  } catch (err) {
+    alert('Network error. Please check your connection or email sakienta@gmail.com directly.');
+    console.error('Formspree error:', err);
+  } finally {
+    // Restore button
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+  }
 }
 
 function closeModal() {
